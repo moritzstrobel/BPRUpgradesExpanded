@@ -59,7 +59,7 @@ python Localization/validate_localization.py
 `validate_localization.py` checks more than the JSON syntax. It audits:
 
 - duplicate localization SIDs;
-- missing required English/Russian values;
+- missing required values for English, Russian and ChineseSimplified;
 - text/hint SIDs referenced by the generated BPRUE upgrade model;
 - BPRUE localization SIDs referenced from generated CFG files;
 - visible upgrade effects and their effective localization;
