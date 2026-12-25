@@ -1,5 +1,7 @@
 # BPRUE – Balancing & Upgrade Design Review
 
+> Historical generator context. [Maintenance policy](../../../AGENTS.md) supersedes all generation steps below. Edit live CFGs directly. Preserve the legacy sources without running them.
+
 **Original tester feedback and progress:** [`balacingBaseOverview.txt`](./balacingBaseOverview.txt) is the unmodified source; [`TesterFeedbackProgress.md`](./TesterFeedbackProgress.md) reproduces it in original order with strikethrough for addressed source changes and explicit partial-status notes. Strikethrough does **not** mean verified in game or that every tester-requested solution was adopted.
 
 > **Status:** Design proposal / investigation backlog — **not approved for implementation**  
@@ -19,7 +21,7 @@ The following deliberately small changes have been made in the **source generato
 | Sniper Precision Stock | +20% shot recovery on top of sway/recoil | Remove shot recovery; preserve aiming-time cost | `generate_sniper_upgrades.py` |
 | AR Stabilized Stock | +20% shot recovery | +10% shot recovery; recoil and aiming-time trade-offs unchanged | `generate_assault_rifle_upgrades.py` |
 
-Affected localization descriptions have been aligned (English, Russian, Simplified Chinese). **This branch currently changes the source only.** Regenerate outputs and run in-game checks before considering these gameplay-ready; percentages and outcomes are provisional. UI bugs remain *nice to fix later*. `A762` remains unchanged and explicitly out of scope.
+Affected localization descriptions have been aligned (English, Russian, Simplified Chinese). **This branch currently changes the source only.** At that stage, regeneration and in-game checks were pending; percentages and outcomes are provisional. UI bugs remain *nice to fix later*. `A762` remains unchanged and explicitly out of scope.
 
 ---
 
@@ -33,7 +35,7 @@ BPRUE exists to expand meaningful upgrade choices and extend progression. Strong
 - Separate **technical defects**, **confirmed balance concerns**, **design proposals** and **unverified player preferences**.
 - **No blanket removal of armor-penetration modules or caliber conversions.**
 - **7.62×39 (`A762`) must stay.** Lack of widespread vanilla ammunition supply is **not a BPRUE bug or action item**: players may deliberately use mods reintroducing or distributing this ammunition. BPRUE does not promise to stock merchants, spawn ammunition on NPCs or validate every optional cross-mod combination. Do not silently substitute a different caliber or remove the conversion.
-- Do not change generated CFGs directly. Design adjustments belong in JSON catalogs or Python generators, followed by regeneration and audit.
+- The historical balance pass used JSON catalogs and Python generators. Maintenance edits now target live CFGs.
 - Avoid speculative numerical targets presented as final values. Confirm game-engine effect semantics before adjusting signs, percentages or effect identifiers.
 
 ## 2. Repository implementation map
@@ -214,8 +216,8 @@ Capture unmodified vanilla, current BPRUE, and proposed BPRUE results for repres
 
 ### Validation and rollout
 1. **No gameplay changes in this design branch**; amend design decisions first.
-2. For later implementation branches, modify source generator/catalog, not derived CFG.
-3. Regenerate with `Python/generate_all_cfg.py` and run applicable `Python/Analysis/` audits according to their CLI/readme.
+2. The original implementation plan targeted generator sources and catalogs.
+3. Its regeneration and model audit steps are superseded by direct CFG review.
 4. Verify module mutual exclusion, UI slots, name/description localization, technician availability, DLC/Edition/OXA compatibility.
 5. Smoke test in game, including old saves and vanilla upgrade order, before accepting balance changes.
 

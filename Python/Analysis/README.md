@@ -38,6 +38,6 @@ Generated/snapshotted JSON reports live in `Reports/`. Existing reports include:
 - `weapon_coverage.json`
 - unique/signature analysis reports produced by the corresponding scripts
 
-Reports are diagnostic artifacts. Do not treat an old report as authoritative after changing generator/configuration data; regenerate the relevant analysis first.
+Reports are diagnostic snapshots. Check inputs and side effects before use. Model-based audits can write tracked reports and cannot certify maintained CFGs. Inspect live definitions directly. Preserve Vanilla 2.1.0, exclude OxaData and compare only against a separately verified game extraction.
 
 New analysis tools should follow the same rule: code in `Analysis/`, generated data in `Analysis/Reports/`.

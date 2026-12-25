@@ -2,8 +2,11 @@
 
 **Scope:** QA and release readiness only. Balance decisions are closed in [TesterFeedbackProgress.md](TesterFeedbackProgress.md). Check items off only after actual verification; source-level implementation is not proof of in-game behavior.
 
-## Generated output and packaging
-- [ ] Verify all BaseGame, DLC1 and Edition CFG outputs match the latest generator sources, including the repaired `BPRUE_Shared_DropOffLengthPos5Effect` references.
+## Live CFGs and packaging
+
+Checked items record the historical balance pass. Recheck the release candidate separately against verified Vanilla snapshots and the completed conflict review.
+
+- [ ] Verify all BaseGame, DLC1 and Edition CFGs match the approved maintenance changes, including the repaired `BPRUE_Shared_DropOffLengthPos5Effect` references.
 - [x] Localization asset rebuilt with 529 entries and verified with no missing/mismatched values (ZoneKit output reported by maintainer).
 - [x] Localization validator reported no remaining errors (maintainer confirmation).
 - [ ] Verify packaged/cooked mod uses current CFGs, localization and Vanilla UI patches without merge/load errors.

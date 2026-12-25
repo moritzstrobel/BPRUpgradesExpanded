@@ -1,5 +1,7 @@
 # SMG generator and pistol-slot conversion
 
+> Historical generator context. [Maintenance policy](../../../AGENTS.md) supersedes all generation steps below. Edit live CFGs directly. Preserve the legacy sources without running them.
+
 The normal SMG upgrade definitions start with:
 
 - `smg_upgrades.json` — configured SMG families/weapon data.

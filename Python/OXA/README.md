@@ -1,14 +1,10 @@
 # OXA tooling
 
-## Complete generation pipeline
+Maintain `Compat/OXA/GameLite` directly under [maintenance rules](../../AGENTS.md). Check the OXA snapshot, target version, base arrays and projections. Existing diagnostics include [base validation](../Analysis/validate_oxa_compat.py) and [Edition validation](Analysis/validate_oxa_edition_compat.py). Inspect skipped groups and report freshness separately.
 
-Run from the repository root (also works from other working directories):
+## Historical pipeline
 
-```bash
-python Python/OXA/generate_all_oxa.py
-```
-
-This runs, in dependency order:
+Do not run `generate_all_oxa.py` during maintenance. Its stages were
 
 1. Normal BPRUE generation (BaseGame, DLC and Editions).
 2. OXA weapon discovery and upgrade-tree inventory.
@@ -18,11 +14,7 @@ This runs, in dependency order:
 6. Edition compatibility projections based on the generated base compatibility arrays.
 7. Base compatibility validation, then Edition validation.
 
-Use `--skip-base` to reuse already-generated BPRUE CFGs, or
-`--no-validate` to regenerate the OXA outputs while investigating known
-validator failures. By default the pipeline stops at the first failed step
-and exits nonzero; **it does not silently treat existing compatibility
-mismatches as valid**.
+Even `--skip-base` writes patch CFGs. `--no-validate` also suppresses checks.
 
 ## Directory layout
 

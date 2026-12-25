@@ -1,5 +1,7 @@
 # CFG generators
 
+> Historical generator context. [Maintenance policy](../../AGENTS.md) supersedes all generation steps below. Edit live CFGs directly. Preserve the legacy sources without running them.
+
 This directory contains the source model for BPRUE weapon upgrades.
 
 ## Weapon-class folders
@@ -45,6 +47,6 @@ Do not think of one Python generator as owning one final CFG. `generate_all_cfg.
 - effect prototypes
 - DLC-specific equivalents
 
-So when tracking a generated SID, start with the weapon-class JSON/Python file and then follow it into the common build/render pipeline.
+Track current SIDs in live CFGs. Consult this model for historical context only.
 
 For SMG pistol-slot conversion specifically, see `SMGs/README.md`.

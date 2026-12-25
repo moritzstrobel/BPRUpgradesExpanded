@@ -1,14 +1,8 @@
 # Python tooling
 
-This directory contains the editable source data, generators, validation and analysis tooling behind BPRUE. If you want to change generated CFG behavior, this is usually where to start.
+See [maintenance rules](../AGENTS.md). Edit live CFGs directly. Localization JSON, analysis and packaging remain active. Preserve legacy inputs and do not run CFG generators.
 
-## Main workflow
-
-Run the central generator from this directory:
-
-```powershell
-python generate_all_cfg.py
-```
+## Historical model
 
 `generate_all_cfg.py` builds one unified upgrade model from all supported weapon classes and shared/unique/DLC definitions. It then renders the CFG files below `GameLite/`.
 
@@ -27,18 +21,18 @@ python generate_all_cfg.py
 | `CFGGenerators/Common/dlc_weapons.json` | `dlc_weapon_modules.py` | DLC weapon mappings |
 | `CFGGenerators/Common/dlc_signatures.json` | `dlc_weapon_modules.py` | DLC signature mappings |
 
-The central renderer consolidates these definitions. Older per-class output constants may still exist in individual generator modules; the authoritative normal workflow is `generate_all_cfg.py`.
+The central renderer consolidates these definitions. Older per-class output constants may still exist in individual generator modules; these entry points can overwrite maintained files.
 
 ## Directories
 
 - `CFGGenerators/` — upgrade model creation and CFG rendering.
 - `Analysis/` — inspection/audit scripts; output goes to `Analysis/Reports/`.
 - `Localization/` — localization JSON and validation.
-- `Config/` — configuration for additional non-upgrade generators.
+- `Config/` — historical path absent from this checkout.
 - `VanillaReference/` — reference copies of BaseGame/DLC CFG data used to resolve inheritance, layouts, attachments, technicians and other vanilla state.
 
 ## Editing rule of thumb
 
-If a CFG starts with `AUTO-GENERATED FILE - DO NOT EDIT BY HAND`, find its Python/JSON source instead of fixing the generated file directly. A hand edit will be lost the next time the generator runs.
+Old auto-generated headers record provenance. Trace the live CFG and consumers before editing. Never regenerate to resolve a model mismatch.
 
 Files below `GameLite/` are game/mod data. Documentation belongs here in `Python/` or at repository root, not inside `GameLite/`.

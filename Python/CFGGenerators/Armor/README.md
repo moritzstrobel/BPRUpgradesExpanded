@@ -1,5 +1,7 @@
 # BPRUE Armor module
 
+> Historical generator context. [Maintenance policy](../../../AGENTS.md) supersedes all generation steps below. Edit live CFGs directly. Preserve the legacy sources without running them.
+
 Optional armor-upgrade module for BPR Upgrades Expanded.
 
 ## Goals

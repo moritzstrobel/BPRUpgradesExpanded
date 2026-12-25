@@ -6,33 +6,30 @@
 
 ## Repository layout
 
-The important distinction is between **source/configuration** and **generated game data**:
+Live game data and supporting tools have different roles.
 
 | Path | Purpose |
 | --- | --- |
 | `Python/CFGGenerators/` | Upgrade definitions, per-weapon-class JSON configuration and generator code |
-| `Python/Config/` | Configuration used by additional generators |
+| `Python/Config/` | Historical path absent from this checkout |
 | `Python/Localization/` | Localization source data and validation tooling |
 | `Python/Analysis/` | Analysis/audit scripts and generated reports |
 | `Python/VanillaReference/` | Extracted/reference vanilla data used by generators and analysis |
-| `GameLite/GameData/` | Generated patches for BaseGame data |
-| `GameLite/DLCGameData/` | Generated patches scoped to DLC content |
-| `GameLite/ModGameData/BPRUpgradesExpanded/` | BPRUE-owned prototypes and generated mod data |
+| `GameLite/GameData/` | Live patches for BaseGame data |
+| `GameLite/DLCGameData/` | Live patches scoped to DLC content |
+| `GameLite/ModGameData/BPRUpgradesExpanded/` | BPRUE-owned prototypes and live mod data |
 
 **Do not add documentation files below `GameLite/`.** Everything there belongs to the mod/game-data tree and may be packaged into the mod.
 
-## Generating the CFG files
+## Maintenance policy · 2026-12-25
 
-The central entry point is:
+Maintain live CFGs directly after tracing definitions and consumers. Preserve identifiers, installed upgrades, player items and DLC scopes. [AGENTS.md](AGENTS.md) and [bprue-production](.agents/skills/bprue-production/SKILL.md) cover checks and approvals. Main includes Core, DLC1 and Editions. Armor and the OXA patch remain separate optional downloads.
 
-```powershell
-cd Python
-python generate_all_cfg.py
-```
+Keep legacy generators and declarative inputs for provenance until direct validation and automated tests replace them. Do not regenerate CFGs. Localization JSON, Vanilla conflict analysis and packaging remain active. Preserve Vanilla 2.1.0 separately from the pending 2.1.5 extraction.
 
-Do not normally edit generated CFG files by hand. Change the corresponding JSON/Python source and regenerate instead.
+## Historical CFG provenance
 
-The central generator builds the unified upgrade model, applies layout rules and writes the consolidated BaseGame, BPRUE-owned and DLC outputs. Among others this includes:
+The legacy generator wrote these files among others.
 
 - `GameLite/ModGameData/BPRUpgradesExpanded/UpgradePrototypes/BPRUE_UpgradePrototypes.cfg`
 - `GameLite/GameData/WeaponData/WeaponGeneralSetupPrototypes/WeaponGeneralSetupPrototypes_patch_BPRUE.cfg`
@@ -43,11 +40,11 @@ The central generator builds the unified upgrade model, applies layout rules and
 
 See `Python/README.md` and `Python/CFGGenerators/README.md` for the source-to-output flow.
 
-## How the upgrade data fits together
+## How the legacy model assembled upgrade data
 
 The per-class JSON files describe which weapon families participate. The Python generators turn those configurations into `UpgradeDefinition` objects. The common generator layer then combines them into one model, assigns layouts, renders upgrade prototypes and registers those upgrades with the appropriate weapon GeneralSetups and technicians.
 
-This means a generated CFG may be affected by more than one source file. For example, technician registrations are derived from the complete model rather than being maintained as a separate hand-written list.
+For maintenance, verify registrations in the live CFGs even where they originally came from a common model.
 
 ## SMG pistol-slot conversion
 

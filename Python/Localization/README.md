@@ -6,6 +6,7 @@ This directory is the editable localization source for BPRUE. Localization text 
 
 The current localization pipeline reads these JSON files:
 
+- `Armor_Localization.json`
 - `Blueprint_Localization.json`
 - `Conversion_Localization.json`
 - `Weapon_Module_Localization.json`
@@ -19,11 +20,13 @@ The current localization pipeline reads these JSON files:
 - `Unique_MachineGun_Localization.json`
 - `DLC1_Localization.json`
 
-Each file contains an `entries` array. An entry has a localization SID and a `languages` object. The validation currently requires both **English** and **Russian** text for every managed entry.
+Each file contains an `entries` array. An entry has a localization SID and a `languages` object. The validation currently requires **English**, **Russian** and **ChineseSimplified** text for every managed entry.
 
 Keep SIDs unique across all localization JSON files.
 
 ## Importing into Zone Kit
+
+Require specific approval for Zone Kit operations and asset writes. Preserve existing translations, placeholders, aliases and unmanaged entries.
 
 `generate_localization_upsert.py` is the Zone Kit/Unreal-side importer.
 
@@ -46,7 +49,7 @@ The localization asset must already contain at least one temporary/real entry; t
 
 ## Validation
 
-Run the repository-side validator with:
+The validator writes a tracked report and still evaluates legacy models. Cross-check live references separately, including OXA, which its CFG scan omits. Never regenerate CFGs to satisfy the model. From the repository root, when authorized, run
 
 ```powershell
 cd Python
@@ -95,9 +98,4 @@ The Fora 230 is also a special case at prototype level: its vanilla localization
 
 ## Adding a new localization source file
 
-Adding a JSON file to this directory is not enough by itself. If it should participate in the managed localization pipeline, add it to `LOCALIZATION_FILES` in both:
-
-- `generate_localization_upsert.py`
-- `validate_localization.py`
-
-This keeps import and validation based on the same source set.
+The importer and validator discover `*_Localization.json` dynamically. Check the full source set for duplicate SIDs and required languages.

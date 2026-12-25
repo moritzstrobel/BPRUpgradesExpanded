@@ -2,10 +2,10 @@
 
 Packaging workspace for the optional BPRUE Armor module.
 
-Planned package source:
+Live package source
 
 `Armor/GameLite`
 
 The final package is intended to be distributed independently from BPRUE Main, following the same general separation used for optional DLC/compatibility packages.
 
-A build script will be added once the generated Armor CFG layout has been established from the Vanilla armor analysis.
+[build_armor_pak.ps1](build_armor_pak.ps1) packages the existing CFGs. Inspect staging and output paths before use. Investigate missing inputs without regenerating.
